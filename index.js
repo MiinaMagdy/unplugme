@@ -17,8 +17,8 @@ const percentageBasedUnplugMessages = {
 async function checkBattery() {
     console.log("Checking battery status...");
     const batteryObj = await si.battery();
-    // if battery is charging and has percent greater than threshold percent
-    if (batteryObj.hasBattery && batteryObj.isCharging && batteryObj.percent >= THRESHOLD_PERCENT) {
+    // if battery is plugged and has percent greater than threshold percent
+    if (batteryObj.hasBattery && batteryObj.acConnected && batteryObj.percent >= THRESHOLD_PERCENT) {
         notifier.notify({
             title: 'UnplugMe',
             message: percentageBasedUnplugMessages[batteryObj.percent] || `Battery is at ${batteryObj.percent}%. You can unplug the charger now!`
